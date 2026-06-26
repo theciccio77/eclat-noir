@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉCLAT NOIR • MAISON LUXE | L'Essenza dell'Eccellenza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&amp;family=Inter:wght@300;400;500&amp;family=Cinzel:wght@400;500;600&amp;display=swap');
+        
+        :root {
+            --gold: #C9A962;
+            --dark: #0A0A0A;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .heading-elegant {
+            font-family: 'Cinzel', Georgia, serif;
+            letter-spacing: 0.05em;
+        }
+
+        .luxury-gold {
+            color: #C9A962;
+        }
+
+        .section-header {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.05;
+            font-weight: 700;
+        }
+
+        .premium-text {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #d1d5db;
+        }
+
+        .nav-active {
+            color: #C9A962;
+            position: relative;
+        }
+        
+        .nav-active:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #C9A962, transparent);
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #C9A962 0%, #E8D5A3 50%, #C9A962 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .luxury-shadow {
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+
+        .premium-card {
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .premium-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 70px -15px rgb(0 0 0 / 0.5);
+        }
+
+        .note-pill {
+            transition: all 0.3s ease;
+        }
+        
+        .note-pill:hover {
+            background-color: #1f2937;
+            transform: translateY(-2px);
+            border-color: #C9A962;
+        }
+
+        .cinematic-container {
+            position: relative;
+        }
+
+        .scroll-video-wrapper {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .video-overlay-text {
+            transition: all 0.5s cubic-bezier(0.23, 1.0, 0.32, 1);
+            text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.23, 1.0, 0.32, 1);
+        }
+        
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gold-line {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #C9A962, transparent);
+        }
+
+        .perfume-bottle {
+            filter: drop-shadow(0 25px 25px rgb(0 0 0 / 0.5));
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .section-divider {
+            background: linear-gradient(to bottom, transparent, #111111 20%, #111111 80%, transparent);
+        }
+
+        .elegant-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .elegant-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgb(201 169 98 / 0.3);
+        }
+        
+        .elegant-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -100%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255,255,255,0.25),
+                transparent
+            );
+            transition: 0.6s;
+        }
+        
+        .elegant-btn:hover::after {
+            left: 250%;
+        }
+
+        .nav-scrolled {
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(201, 169, 98, 0.1);
+        }
+
+        .moodboard-bg {
+            background-image: url('eclat-noir-moodboard.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .desert-hero-bg {
+            background-image: url('eclat-noir-desert-bg.jpg');
+            background-size: cover;
+            background-position: center 40%;
+            background-attachment: fixed;
+        }
+
+        .parallax-slow {
+            transition: transform 0.1s ease-out;
+        }
+
+        .note-detail {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, opacity 0.4s ease;
+        }
+        
+        .note-active .note-detail {
+            max-height: 200px;
+        }
+
+        .luxury-grid {
+            background-image: 
+                linear-gradient(rgba(201, 169, 98, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201, 169, 98, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+    </style>
+</head>
+<body class="bg-[#0A0A0A] text-[#E5E5E5] overflow-x-hidden">
+    <!-- NEW CINEMATIC VIDEO HERO -->
+    <section id="video-hero" class="relative h-[100dvh] min-h-[700px] w-full overflow-hidden flex items-center justify-center">
+        <!-- Background Video -->
+        <video id="hero-video" 
+               class="absolute inset-0 w-full h-full object-cover"
+               src="seq02-wrap.mp4" 
+               autoplay 
+               muted 
+               loop 
+               playsinline>
+        </video>
+        
+        <!-- Dark elegant overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(#C9A962_0.3px,transparent_1px)] bg-[length:3px_3px] opacity-5"></div>
+
+        <!-- Centered Text - appears on scroll -->
+        <div id="hero-text" 
+             class="relative z-10 text-center px-6 transition-all duration-700 ease-out opacity-0 translate-y-8">
+            <div class="mb-4">
+                <span class="inline-block px-5 py-1 text-xs tracking-[4px] text-[#C9A962] border border-[#C9A962]/40 rounded-full">MAISON LUXE</span>
+            </div>
+            
+            <h1 class="heading-serif text-white text-[92px] md:text-[120px] leading-[0.88] tracking-[-4.5px]">
+                ÉCLAT NOIR
+            </h1>
+            
+            <p class="mt-4 text-xl md:text-2xl text-white/90 tracking-[3px]">
+                L'ESSENZA DELL'ECCELLENZA
+            </p>
+            
+            <div class="mt-10">
+                <button onclick="document.getElementById('storia').scrollIntoView({ behavior: 'smooth' })" 
+                        class="elegant-btn group inline-flex items-center gap-x-3 px-9 py-4 border border-white/70 hover:border-white text-white rounded-full text-sm tracking-[3px] transition-all">
+                    <span>SCOPRI L'ESSENZA</span>
+                    <i class="fa-solid fa-arrow-down group-hover:translate-y-0.5 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Scroll hint -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center text-xs tracking-[3px] text-white/50 z-10">
+            <span>SCROLL</span>
+            <i class="fa-solid fa-chevron-down mt-1.5 text-[#C9A962] animate-bounce"></i>
+        </div>
+    </section>
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#0A0A0A]/80 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-8 py-5 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-8 h-8 rounded-full border border-[#C9A962] flex items-center justify-center">
+                        <span class="text-[#C9A962] text-xl font-bold tracking-[-2px]">ML</span>
+                    </div>
+                    <div>
+                        <div class="font-semibold tracking-[3px] text-lg">MAISON LUXE</div>
+                        <div class="text-[10px] text-[#C9A962]/70 -mt-1">EST 1892</div>
+                    </div>
+                </div>
+
+                <!-- Menu -->
+                <div class="hidden md:flex items-center gap-x-10 text-sm tracking-widest">
+                    <a href="#storia" class="hover:text-[#C9A962] transition-colors">LA STORIA</a>
+                    <a href="#note" class="hover:text-[#C9A962] transition-colors">LE NOTE</a>
+                    <a href="#artigianato" class="hover:text-[#C9A962] transition-colors">L'ARTIGIANATO</a>
+                </div>
+
+                <!-- CTA -->
+                <div class="flex items-center gap-x-4">
+                    <button onclick="showPurchaseModal()"
+                            class="elegant-btn px-8 py-3 text-sm tracking-[2px] border border-[#C9A962] text-[#C9A962] hover:bg-[#C9A962] hover:text-[#0A0A0A] rounded-full font-medium transition-all flex items-center gap-x-2">
+                        <span>ACQUISTA</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                    
+                    <!-- Mobile Menu -->
+                    <button class="md:hidden w-10 h-10 flex items-center justify-center text-[#C9A962]">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="relative h-[100dvh] min-h-[700px] flex items-center justify-center overflow-hidden">
+        <!-- Background with moodboard -->
+        <div class="absolute inset-0 desert-hero-bg">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/65 to-black/85"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(#C9A962_0.4px,transparent_1px)] bg-[length:3px_3px] opacity-[0.08]"></div>
+        </div>
+
+        <div class="relative z-10 max-w-screen-2xl mx-auto px-6 text-center">
+            <div class="max-w-4xl mx-auto">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-x-2 px-5 py-1.5 rounded-full border border-white/20 bg-white/5 backdrop-blur-md mb-8">
+                    <div class="w-2 h-2 bg-[#C9A962] rounded-full animate-pulse"></div>
+                    <span class="text-xs tracking-[3px] text-[#C9A962]">EDIZIONE 2026 • ARTIGIANALE</span>
+                </div>
+
+                <h1 class="heading-serif text-[92px] md:text-[120px] leading-[0.9] tracking-tighter text-white mb-4">
+                    ÉCLAT<br>NOIR
+                </h1>
+                
+                <p class="text-2xl md:text-3xl text-[#C9A962] font-light tracking-[4px] mb-3">MAISON LUXE</p>
+                
+                <div class="gold-line w-24 mx-auto my-8"></div>
+                
+                <p class="max-w-md mx-auto text-xl md:text-2xl text-white/90 tracking-tight mb-10">
+                    L'essenza dell'eccellenza.<br>
+                    <span class="text-[#C9A962]">Un'impronta. Un ricordo. Un'emozione.</span>
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button onclick="document.getElementById('storia').scrollIntoView({ behavior: 'smooth' })" 
+                            class="elegant-btn group px-10 py-4 bg-white text-[#0A0A0A] rounded-full font-medium tracking-widest text-sm flex items-center gap-x-3 hover:bg-[#C9A962] transition-all">
+                        <span>SCOPRI LA STORIA</span>
+                        <i class="fa-solid fa-arrow-down group-active:rotate-45 transition-transform"></i>
+                    </button>
+                    
+                    <button onclick="showPurchaseModal()"
+                            class="elegant-btn px-10 py-4 border-2 border-white/70 hover:border-white text-white rounded-full font-medium tracking-widest text-sm flex items-center gap-x-3 transition-all">
+                        <span>ACQUISTA ORA — €195</span>
+                    </button>
+                </div>
+                
+                <div class="mt-16 flex justify-center">
+                    <div class="flex flex-col items-center text-xs tracking-[3px] text-white/50">
+                        <span>SCROLL PER ESPLORARE</span>
+                        <i class="fa-solid fa-chevron-down mt-2 text-[#C9A962] animate-bounce"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subtle product hint -->
+        <div class="absolute bottom-12 right-8 hidden xl:block">
+            <div class="text-right">
+                <div class="text-[10px] tracking-[2px] text-white/40">100ML EAU DE PARFUM INTENSE</div>
+                <div class="text-[#C9A962] text-sm tracking-widest">NOTE PREZIOSE • EMOZIONI ETERNE</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- STORIA -->
+    <section id="storia" class="max-w-screen-2xl mx-auto px-6 md:px-12 pt-20 pb-24">
+        <div class="grid md:grid-cols-12 gap-x-12 items-center">
+            <!-- Text -->
+            <div class="md:col-span-7">
+                <div class="uppercase tracking-[4px] text-xs text-[#C9A962] mb-3">CAPITOLO I — L'ORIGINE</div>
+                <h2 class="heading-serif section-header leading-none mb-8">La storia dietro<br>Éclat Noir</h2>
+                
+                <div class="premium-text max-w-[620px] space-y-6">
+                    <p>Nel silenzio di un laboratorio segreto tra le colline della Provenza e le botteghe artigianali italiane, nasce Éclat Noir. Non è semplicemente un profumo. È il risultato di un'ossessione durata tre anni: catturare l'istante in cui la luce incontra l'oscurità e trasformarlo in emozione eterna.</p>
+                    
+                    <p>Il maître parfumeur di Maison Luxe ha viaggiato in Laos per selezionare l'Oud più nobile, ha raccolto a mano lo zafferano più intenso nelle terre persiane, e ha atteso il momento perfetto della rosa damascena in Bulgaria. Ogni materia prima racconta una storia di sacrificio, di attesa e di rispetto assoluto per la natura.</p>
+                    
+                    <p class="text-[#C9A962] font-medium">"Il lusso non è ostentazione. È il dettaglio che solo chi sa riconoscere il valore può percepire."</p>
+                </div>
+
+                <div class="mt-10 flex items-center gap-x-4">
+                    <div class="flex -space-x-2">
+                        <div class="w-9 h-9 rounded-full border-2 border-[#0A0A0A] overflow-hidden"><img src="https://picsum.photos/id/1005/36/36" class="object-cover"></div>
+                        <div class="w-9 h-9 rounded-full border-2 border-[#0A0A0A] overflow-hidden"><img src="https://picsum.photos/id/1011/36/36" class="object-cover"></div>
+                        <div class="w-9 h-9 rounded-full border-2 border-[#0A0A0A] overflow-hidden"><img src="https://picsum.photos/id/201/36/36" class="object-cover"></div>
+                    </div>
+                    <div class="text-xs">
+                        <span class="text-white">Maître Parfumeur</span><br>
+                        <span class="text-white/50">Jean-Luc Beaumont • 32 anni di esperienza</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual -->
+            <div class="md:col-span-5 mt-12 md:mt-0">
+                <div class="relative">
+                    <img src="eclat-noir-moodboard.jpg" alt="Éclat Noir - Moodboard di lusso con bottiglia su pietra e seta scura" 
+                         class="rounded-3xl shadow-2xl w-full object-cover aspect-[4/3] luxury-shadow">
+                    <div class="absolute -bottom-6 -left-6 bg-[#0A0A0A] border border-white/10 p-6 rounded-2xl max-w-[260px]">
+                        <div class="flex items-center gap-x-3">
+                            <i class="fa-solid fa-globe text-[#C9A962]"></i>
+                            <div>
+                                <div class="text-xs tracking-widest">PROVENIENZA</div>
+                                <div class="font-medium">Laos • Bulgaria • Madagascar • Italia</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOTE OLFATTIVE -->
+    <section id="note" class="bg-[#111111] py-20 border-y border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-14">
+                <div class="uppercase tracking-[4px] text-xs text-[#C9A962]">CAPITOLO II — L'ESSENZA</div>
+                <h2 class="heading-serif section-header mt-3">Le Note Olfattive</h2>
+                <p class="mt-4 max-w-md mx-auto text-white/70">Ogni ingrediente è stato scelto con ossessione per creare un'armonia perfetta tra luce e oscurità.</p>
+            </div>
+
+            <!-- Piramide Olfattiva -->
+            <div class="max-w-5xl mx-auto">
+                <!-- Testa -->
+                <div class="mb-8">
+                    <div class="flex items-center gap-x-4 mb-4">
+                        <div class="px-5 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs tracking-[2px]">NOTE DI TESTA</div>
+                        <div class="flex-1 h-px bg-white/10"></div>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div onclick="showNoteDetail(this, 'testa-zafferano')" class="note-pill cursor-pointer premium-card bg-[#1A1A1A] border border-white/10 p-6 rounded-3xl group">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="font-semibold text-lg">Zafferano Persiano</div>
+                                    <div class="text-xs text-[#C9A962] mt-0.5">NOTE SPEZIATE • LUMINOSO</div>
+                                </div>
+                                <i class="fa-solid fa-sun text-[#C9A962] text-xl group-hover:rotate-12 transition-transform"></i>
+                            </div>
+                            <div class="note-detail mt-4 text-sm text-white/70">
+                                <p>Lo zafferano più prezioso al mondo, raccolto a mano all'alba. Dona un'apertura calda, leggermente metallica e sofisticata che evoca immediatamente l'eccellenza.</p>
+                            </div>
+                        </div>
+                        
+                        <div onclick="showNoteDetail(this, 'testa-pepe')" class="note-pill cursor-pointer premium-card bg-[#1A1A1A] border border-white/10 p-6 rounded-3xl group">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="font-semibold text-lg">Pepe Rosa del Madagascar</div>
+                                    <div class="text-xs text-[#C9A962] mt-0.5">NOTE SPEZIATE • VIVACE</div>
+                                </div>
+                                <i class="fa-solid fa-pepper-hot text-[#C9A962] text-xl group-hover:rotate-12 transition-transform"></i>
+                            </div>
+                            <div class="note-detail mt-4 text-sm text-white/70">
+                                <p>Il pepe rosa selvatico porta una scintilla fresca e legnosa. La scelta perfetta per bilanciare la profondità del cuore con una nota di vitalità.</p>
+                            </div>
+                        </div>
+                        
+                        <div onclick="showNoteDetail(this, 'testa-bergamotto')" class="note-pill cursor-pointer premium-card bg-[#1A1A1A] border border-white/10 p-6 rounded-3xl group">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="font-semibold text-lg">Bergamotto di Calabria</div>
+                                    <div class="text-xs text-[#C9A962] mt-0.5">NOTE AGRUMATE • ELEGANTI</div>
+                                </div>
+                                <i class="fa-solid fa-lemon text-[#C9A962] text-xl group-hover:rotate-12 transition-transform"></i>
+                            </div>
+                            <div class="note-detail mt-4 text-sm text-white/70">
+                                <p>Il bergamotto calabrese più pregiato. Aggiunge una luminosità agrumata pulita che apre il profumo come un raggio di sole all'alba.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cuore -->
+                <div class="mb-8">
+                    <div class="flex items-center gap-x-4 mb-4">
+                        <div class="px-5 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs tracking-[2px]">NOTE DI CUORE</div>
+                        <div class="flex-1 h-px bg-white/10"></div>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div onclick="showNoteDetail(this, 'cuore-oud')" class="note-pill cursor-pointer premium-card bg-[#1A1A1A] border border-white/10 p-6 rounded-3xl group">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="font-semibold text-lg">Oud del Laos</div>
+                                    <div class="text-xs text-[#C9A962] mt-0.5">NOTE LEGNOSE • MISTERIOSE</div>
+                                </div>
+                                <i class="fa-solid fa-tree text-[#C9A962] text-xl group-hover:rotate-12 transition-transform"></i>
+                            </div>
+                            <div class="note-detail mt-4 text-sm text-white/70">
+                                <p>L'Oud più raro e prezioso, estratto da alberi secolari. Il cuore oscuro e incensato che dà a Éclat Noir la sua anima profonda e ipnotica.</p>
+                            </div>
+                        </div>
+                        
+                        <div onclick="showNoteDetail(this, 'cuore-rosa')" class="note-pill cursor-pointer premium-card bg-[#1A1A1A] border border-white/10 p-6 rounded-3xl group">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="font-semibold text-lg">Rosa Damascena</div>
+                                    <div class="text-xs text-[#C9A962] mt-0.5">NOTE FLOREALI • PASSIONALI</div>
+                                </div>
+                                <i class="fa-solid fa-heart text-[#C9A962] text-xl group-hover:rotate-12 transition-transform"></i>
+                            </div>
+                            <div class="note-detail mt-4 text-sm text-white/70">
+                                <p>La regina dei fiori dalla Valle delle Rose in Bulgaria. Una rosa ricca, vellutata e leggermente speziata che porta emozione e memoria.</p>
+                            </div>
+                        </div>
+                        
+                        <div onclick="showNoteDetail(this, 'cuore-gelsomino')" class="note-pill cursor-pointer premium-card bg-[#1A1A1A] border border-white/10 p-6 rounded-3xl group">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="font-semibold text-lg">Gelsomino Sambac Notturno</div>
+                                    <div class="text-xs text-[#C9A962] mt-0.5">NOTE FLOREALI • SEDUCENTI</div>
+                                </div>
+                                <i class="fa-solid fa-moon text-[#C9A962] text-xl group-hover:rotate-12 transition-transform"></i>
+                            </div>
+                            <div class="note-detail mt-4 text-sm text-white/70">
+                                <p>Raccolto di notte quando i fiori sprigionano il loro aroma più intenso. Dona una sensualità notturna e sofisticata al cuore del profumo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fondo -->
+                <div>
+                    <div class="flex items-center gap-x-4 mb-4">
+                        <div class="px-5 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs tracking-[2px]">NOTE DI FONDO</div>
+                        <div class="flex-1 h-px bg-white/10"></div>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div onclick="showNoteDetail(this, 'fondo-sandalo')" class="note-pill cursor-pointer premium-card bg-[#1A1A1A] border border-white/10 p-6 rounded-3xl group">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="font-semibold text-lg">Sandalo di Mysore</div>
+                                    <div class="text-xs text-[#C9A962] mt-0.5">NOTE LEGNOSE • CREMOSE</div>
+                                </div>
+                                <i class="fa-solid fa-seedling text-[#C9A962] text-xl group-hover:rotate-12 transition-transform"></i>
+                            </div>
+                            <div class="note-detail mt-4 text-sm text-white/70">
+                                <p>Il sandalo più pregiato al mondo. Una base cremosa, calda e legnosa che avvolge la pelle come una carezza lussuosa.</p>
+                            </div>
+                        </div>
+                        
+                        <div onclick="showNoteDetail(this, 'fondo-ambra')" class="note-pill cursor-pointer premium-card bg-[#1A1A1A] border border-white/10 p-6 rounded-3xl group">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="font-semibold text-lg">Ambra Grigia</div>
+                                    <div class="text-xs text-[#C9A962] mt-0.5">NOTE ANIMALI • ETERNE</div>
+                                </div>
+                                <i class="fa-solid fa-gem text-[#C9A962] text-xl group-hover:rotate-12 transition-transform"></i>
+                            </div>
+                            <div class="note-detail mt-4 text-sm text-white/70">
+                                <p>Ambra grigia naturale del Madagascar. La nota più rara e costosa che conferisce profondità, calore e una scia che persiste per ore.</p>
+                            </div>
+                        </div>
+                        
+                        <div onclick="showNoteDetail(this, 'fondo-vaniglia')" class="note-pill cursor-pointer premium-card bg-[#1A1A1A] border border-white/10 p-6 rounded-3xl group">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="font-semibold text-lg">Vaniglia Bourbon + Cuoio</div>
+                                    <div class="text-xs text-[#C9A962] mt-0.5">NOTE GOURMAND • CALDE</div>
+                                </div>
+                                <i class="fa-solid fa-mug-hot text-[#C9A962] text-xl group-hover:rotate-12 transition-transform"></i>
+                            </div>
+                            <div class="note-detail mt-4 text-sm text-white/70">
+                                <p>Vaniglia del Madagascar e cuoio francese invecchiato. Il tocco finale di calore, comfort e lusso senza tempo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTIGIANATO -->
+    <section id="artigianato" class="max-w-screen-2xl mx-auto px-6 md:px-12 py-24">
+        <div class="grid md:grid-cols-2 gap-x-16 items-center">
+            <div>
+                <div class="uppercase tracking-[4px] text-xs text-[#C9A962] mb-3">CAPITOLO III — L'ECCELLENZA</div>
+                <h2 class="heading-serif section-header leading-none mb-8">L'Artigianato<br>è nel Dettaglio</h2>
+                
+                <div class="premium-text space-y-6 max-w-lg">
+                    <p>Ogni flacone di Éclat Noir è un'opera d'arte. Il vetro nero fumé è soffiato a mano da maestri vetrai italiani secondo una tecnica antica di oltre 400 anni. Le sfaccettature geometriche sono tagliate una per una con precisione laser e lucidate manualmente per catturare la luce come diamanti neri.</p>
+                    
+                    <p>Il tappo in resina nera opaca è incastonato con un anello in oro 24 carati. Ogni bottiglia viene numerata e sigillata con ceralacca nera e filo d'oro. Il lusso è nel dettaglio che non si vede, ma si sente.</p>
+                </div>
+
+                <div class="mt-10 grid grid-cols-3 gap-4 text-center">
+                    <div class="border border-white/10 rounded-2xl p-5">
+                        <div class="text-3xl font-light text-[#C9A962]">24k</div>
+                        <div class="text-xs tracking-widest mt-1">ORO MASSICCIO</div>
+                    </div>
+                    <div class="border border-white/10 rounded-2xl p-5">
+                        <div class="text-3xl font-light text-[#C9A962]">400+</div>
+                        <div class="text-xs tracking-widest mt-1">ANNI DI TECNICA</div>
+                    </div>
+                    <div class="border border-white/10 rounded-2xl p-5">
+                        <div class="text-3xl font-light text-[#C9A962]">12</div>
+                        <div class="text-xs tracking-widest mt-1">SETTIMANE DI LAVORO</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 md:mt-0 relative">
+                <img src="eclat-noir-moodboard.jpg" alt="Dettaglio della bottiglia Éclat Noir - vetro nero sfaccettato e oro" 
+                     class="rounded-3xl w-full shadow-2xl object-cover aspect-[4/3.2]">
+                
+                <div class="absolute bottom-6 right-6 bg-black/80 backdrop-blur-md border border-white/10 px-6 py-4 rounded-2xl">
+                    <div class="text-xs tracking-[2px]">IL LUSSO È NEL DETTAGLIO</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PER CHI RICONOSCE IL VALORE -->
+    <section class="max-w-screen-2xl mx-auto px-6 md:px-12 py-24 border-t border-white/10">
+        <div class="grid md:grid-cols-12 gap-x-8 items-center">
+            <div class="md:col-span-5">
+                <div class="uppercase tracking-[4px] text-xs text-[#C9A962] mb-3">L'ESSENZA PER...</div>
+                <h2 class="heading-serif text-6xl leading-none">Per chi riconosce<br>il valore.</h2>
+                
+                <div class="mt-8 premium-text max-w-md">
+                    Éclat Noir non è per tutti. È per l'uomo che apprezza la differenza tra ciò che è costoso e ciò che è raro. Per chi porta il proprio valore con discrezione e lascia un'impronta indelebile.
+                </div>
+                
+                <div class="mt-10">
+                    <button onclick="showPurchaseModal()"
+                            class="elegant-btn inline-flex items-center gap-x-3 px-9 py-4 border border-[#C9A962] text-[#C9A962] rounded-full text-sm tracking-widest hover:bg-[#C9A962] hover:text-black transition-all">
+                        <span>SCOPRI L'ESPERIENZA</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="md:col-span-7 mt-12 md:mt-0">
+                <div class="relative rounded-3xl overflow-hidden aspect-[16/10] shadow-2xl">
+                    <img src="eclat-noir-moodboard.jpg" alt="Uomo elegante che incarna il valore di Éclat Noir" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8">
+                        <div class="text-sm tracking-[3px]">“IL LUSSO NON SI INDOSSA.<br>SI VIVE.”</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="bg-[#111111] border-t border-white/10 py-16">
+        <div class="max-w-screen-2xl mx-auto px-6 text-center">
+            <div class="max-w-lg mx-auto">
+                <div class="text-[#C9A962] text-xs tracking-[3px]">EDIZIONE LIMITATA • 2026</div>
+                <h3 class="heading-serif text-5xl mt-4 leading-none">Pronto a lasciare<br>la tua impronta?</h3>
+                
+                <div class="mt-8 flex justify-center">
+                    <button onclick="showPurchaseModal()" 
+                            class="elegant-btn px-14 py-4 bg-[#C9A962] text-black rounded-full font-semibold tracking-widest text-sm">
+                        ACQUISTA ÉCLAT NOIR — €195
+                    </button>
+                </div>
+                <p class="text-xs text-white/50 mt-6">Spedizione gratuita • Confezione regalo premium inclusa • 30 giorni per ripensarci</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0A0A0A] border-t border-white/10 py-12">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12 text-xs text-white/50 grid md:grid-cols-2 gap-y-8">
+            <div>
+                © MAISON LUXE 1892 — 2026. Tutti i diritti riservati.<br>
+                Un patrimonio di passione e artigianalità.
+            </div>
+            <div class="md:text-right flex flex-col md:items-end gap-y-1">
+                <div>Privacy • Termini • Contatti</div>
+                <div class="text-[#C9A962]">francescotavernese22@icloud.com • +39 351 530 6318</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PURCHASE MODAL -->
+    <div id="purchase-modal" onclick="if (event.target.id === 'purchase-modal') hidePurchaseModal()" class="hidden fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-6">
+        <div onclick="event.stopImmediatePropagation()" class="bg-[#111111] border border-white/10 rounded-3xl max-w-md w-full p-8 relative">
+            <button onclick="hidePurchaseModal()" class="absolute top-6 right-6 text-white/50 hover:text-white">
+                <i class="fa-solid fa-times text-2xl"></i>
+            </button>
+            
+            <div class="text-center">
+                <div class="text-[#C9A962] text-xs tracking-[3px]">EAU DE PARFUM INTENSE • 100ML</div>
+                <h3 class="heading-serif text-5xl mt-3">ÉCLAT NOIR</h3>
+                <div class="text-4xl font-light mt-4">€195</div>
+                
+                <div class="my-8 text-left text-sm space-y-3 text-white/80">
+                    <div class="flex justify-between border-b border-white/10 pb-3"><span>Flacone in vetro nero sfaccettato</span> <span class="text-[#C9A962]">Incluso</span></div>
+                    <div class="flex justify-between border-b border-white/10 pb-3"><span>Confezione regalo in velluto nero + oro</span> <span class="text-[#C9A962]">Incluso</span></div>
+                    <div class="flex justify-between border-b border-white/10 pb-3"><span>Certificato di autenticità numerato</span> <span class="text-[#C9A962]">Incluso</span></div>
+                    <div class="flex justify-between"><span>Spedizione express 24/48h</span> <span class="text-[#C9A962]">Gratuita</span></div>
+                </div>
+                
+                <button onclick="completePurchase()" 
+                        class="w-full elegant-btn py-4 bg-[#C9A962] hover:bg-amber-300 text-black font-semibold tracking-widest rounded-2xl transition-all">
+                    CONFERMA ACQUISTO
+                </button>
+                
+                <p class="text-[10px] mt-5 text-white/40">Pagamento sicuro • 3 rate disponibili con Klarna</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind Script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent-gold', '#C9A962');
+        }
+
+        // Navbar scroll effect
+        function initNavbar() {
+            const navbar = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 80) {
+                    navbar.classList.add('nav-scrolled');
+                } else {
+                    navbar.classList.remove('nav-scrolled');
+                }
+            });
+        }
+
+        // Fade up animations with Intersection Observer
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: "0px 0px -80px 0px" });
+
+            document.querySelectorAll('.fade-up').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Note detail toggle
+        function showNoteDetail(element, noteId) {
+            // Close all others
+            document.querySelectorAll('.note-pill').forEach(el => {
+                if (el !== element) {
+                    el.classList.remove('note-active', 'border-[#C9A962]');
+                    el.classList.add('border-white/10');
+                }
+            });
+            
+            const isActive = element.classList.contains('note-active');
+            
+            if (isActive) {
+                element.classList.remove('note-active', 'border-[#C9A962]');
+                element.classList.add('border-white/10');
+            } else {
+                element.classList.add('note-active', 'border-[#C9A962]');
+                element.classList.remove('border-white/10');
+            }
+        }
+
+        // Purchase Modal
+        function showPurchaseModal() {
+            const modal = document.getElementById('purchase-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function hidePurchaseModal() {
+            const modal = document.getElementById('purchase-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        
+        function completePurchase() {
+            const modalContent = document.querySelector('#purchase-modal > div');
+            if (modalContent) {
+                modalContent.innerHTML = `
+                    <div class="text-center py-8">
+                        <i class="fa-solid fa-check-circle text-[#C9A962] text-6xl mb-6"></i>
+                        <h3 class="heading-serif text-3xl">Grazie, Francesco.</h3>
+                        <p class="mt-4 text-white/70">Il tuo Éclat Noir è stato riservato.<br>Ti contatteremo entro 24 ore per la conferma e la spedizione.</p>
+                        
+                        <div class="mt-8 text-xs tracking-widest text-white/40">ORDINE #EN-260626-1842</div>
+                        
+                        <button onclick="hidePurchaseModal()" 
+                                class="mt-8 px-10 py-3 text-sm border border-white/30 hover:bg-white/5 rounded-full tracking-widest">
+                            CHIUDI
+                        </button>
+                    </div>
+                `;
+            }
+            
+            // Optional: trigger confetti or nice animation here
+            setTimeout(() => {
+                console.log('%c[Éclat Noir] Premium purchase simulation completed.', 'color:#C9A962');
+            }, 1200);
+        }
+
+        // Keyboard support for modal
+        function initKeyboardControls() {
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape") {
+                    const modal = document.getElementById('purchase-modal');
+                    if (!modal.classList.contains('hidden')) {
+                        hidePurchaseModal();
+                    }
+                }
+            });
+        }
+
+        // Parallax subtle effect on hero (optional premium touch)
+        function initParallax() {
+            const hero = document.querySelector('header');
+            if (!hero) return;
+            
+            window.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 8;
+                const y = (e.clientY / window.innerHeight - 0.5) * 6;
+                hero.style.backgroundPosition = `${50 + x}% ${50 + y}%`;
+            });
+        }
+
+        // Scroll reveal for the new video hero text
+        function initHeroTextReveal() {
+            const heroText = document.getElementById('hero-text');
+            const videoHero = document.getElementById('video-hero');
+            
+            if (!heroText || !videoHero) return;
+
+            // Reveal text after a short delay or on first scroll
+            let hasRevealed = false;
+
+            const revealText = () => {
+                if (hasRevealed) return;
+                heroText.classList.remove('opacity-0', 'translate-y-8');
+                heroText.classList.add('opacity-100', 'translate-y-0');
+                hasRevealed = true;
+            };
+
+            // Auto reveal after 1.2 seconds (premium feel)
+            setTimeout(revealText, 1200);
+
+            // Also reveal on scroll if user scrolls fast
+            let scrollTimeout;
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 80 && !hasRevealed) {
+                    clearTimeout(scrollTimeout);
+                    scrollTimeout = setTimeout(revealText, 80);
+                }
+            }, { passive: true });
+
+            // Optional: pause video when out of view for performance
+            const video = document.getElementById('hero-video');
+            if (video) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            video.play().catch(() => {});
+                        } else {
+                            video.pause();
+                        }
+                    });
+                }, { threshold: 0.1 });
+                observer.observe(videoHero);
+            }
+        }
+
+        // Main initialization
+        function initializeSite() {
+            initializeTailwind();
+            initNavbar();
+            initScrollAnimations();
+            initKeyboardControls();
+            initParallax();
+            initHeroTextReveal();   // NEW: beautiful text reveal on the video hero
+
+            // Easter egg: Click logo to scroll top
+            const logo = document.querySelector('nav .flex.items-center');
+            if (logo) {
+                logo.style.cursor = 'pointer';
+                logo.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            // Performance note in console
+            console.log('%c[Éclat Noir] Sito premium inizializzato con successo.', 'color:#666; font-size:9px');
+        }
+
+        // Boot
+        window.onload = initializeSite;
+    </script>
+</body>
+</html>
